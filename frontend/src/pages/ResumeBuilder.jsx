@@ -252,6 +252,221 @@ const ResumeBuilder = () => {
                             />
                         </div>
 
+                        {/* Education */}
+                        <div>
+                            <label className="block text-sm font-medium mb-2">Education</label>
+                            {formData.education.map((edu, index) => (
+                                <div key={index} className="mb-4 p-4 border rounded-lg bg-gray-50">
+                                    <div className="grid md:grid-cols-3 gap-3">
+                                        <input
+                                            type="text"
+                                            placeholder="Degree (e.g., B.Tech in CS)"
+                                            value={edu.degree}
+                                            onChange={(e) => {
+                                                const newEducation = [...formData.education];
+                                                newEducation[index].degree = e.target.value;
+                                                setFormData({ ...formData, education: newEducation });
+                                            }}
+                                            className="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-primary outline-none"
+                                        />
+                                        <input
+                                            type="text"
+                                            placeholder="Institution"
+                                            value={edu.institution}
+                                            onChange={(e) => {
+                                                const newEducation = [...formData.education];
+                                                newEducation[index].institution = e.target.value;
+                                                setFormData({ ...formData, education: newEducation });
+                                            }}
+                                            className="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-primary outline-none"
+                                        />
+                                        <input
+                                            type="text"
+                                            placeholder="Year (e.g., 2020-2024)"
+                                            value={edu.year}
+                                            onChange={(e) => {
+                                                const newEducation = [...formData.education];
+                                                newEducation[index].year = e.target.value;
+                                                setFormData({ ...formData, education: newEducation });
+                                            }}
+                                            className="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-primary outline-none"
+                                        />
+                                    </div>
+                                    {formData.education.length > 1 && (
+                                        <button
+                                            type="button"
+                                            onClick={() => {
+                                                const newEducation = formData.education.filter((_, i) => i !== index);
+                                                setFormData({ ...formData, education: newEducation });
+                                            }}
+                                            className="mt-2 text-red-600 text-sm hover:text-red-700"
+                                        >
+                                            Remove
+                                        </button>
+                                    )}
+                                </div>
+                            ))}
+                            <button
+                                type="button"
+                                onClick={() => {
+                                    setFormData({
+                                        ...formData,
+                                        education: [...formData.education, { degree: '', institution: '', year: '' }]
+                                    });
+                                }}
+                                className="text-blue-600 text-sm hover:text-blue-700"
+                            >
+                                + Add Education
+                            </button>
+                        </div>
+
+                        {/* Work Experience */}
+                        <div>
+                            <label className="block text-sm font-medium mb-2">Work Experience</label>
+                            {formData.experience.map((exp, index) => (
+                                <div key={index} className="mb-4 p-4 border rounded-lg bg-gray-50">
+                                    <div className="grid md:grid-cols-2 gap-3 mb-3">
+                                        <input
+                                            type="text"
+                                            placeholder="Job Title"
+                                            value={exp.title}
+                                            onChange={(e) => {
+                                                const newExperience = [...formData.experience];
+                                                newExperience[index].title = e.target.value;
+                                                setFormData({ ...formData, experience: newExperience });
+                                            }}
+                                            className="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-primary outline-none"
+                                        />
+                                        <input
+                                            type="text"
+                                            placeholder="Company"
+                                            value={exp.company}
+                                            onChange={(e) => {
+                                                const newExperience = [...formData.experience];
+                                                newExperience[index].company = e.target.value;
+                                                setFormData({ ...formData, experience: newExperience });
+                                            }}
+                                            className="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-primary outline-none"
+                                        />
+                                    </div>
+                                    <input
+                                        type="text"
+                                        placeholder="Duration (e.g., Jan 2022 - Present)"
+                                        value={exp.duration}
+                                        onChange={(e) => {
+                                            const newExperience = [...formData.experience];
+                                            newExperience[index].duration = e.target.value;
+                                            setFormData({ ...formData, experience: newExperience });
+                                        }}
+                                        className="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-primary outline-none mb-3"
+                                    />
+                                    <textarea
+                                        placeholder="Job Description"
+                                        rows={2}
+                                        value={exp.description}
+                                        onChange={(e) => {
+                                            const newExperience = [...formData.experience];
+                                            newExperience[index].description = e.target.value;
+                                            setFormData({ ...formData, experience: newExperience });
+                                        }}
+                                        className="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-primary outline-none resize-none"
+                                    />
+                                    {formData.experience.length > 1 && (
+                                        <button
+                                            type="button"
+                                            onClick={() => {
+                                                const newExperience = formData.experience.filter((_, i) => i !== index);
+                                                setFormData({ ...formData, experience: newExperience });
+                                            }}
+                                            className="mt-2 text-red-600 text-sm hover:text-red-700"
+                                        >
+                                            Remove
+                                        </button>
+                                    )}
+                                </div>
+                            ))}
+                            <button
+                                type="button"
+                                onClick={() => {
+                                    setFormData({
+                                        ...formData,
+                                        experience: [...formData.experience, { title: '', company: '', duration: '', description: '' }]
+                                    });
+                                }}
+                                className="text-blue-600 text-sm hover:text-blue-700"
+                            >
+                                + Add Experience
+                            </button>
+                        </div>
+
+                        {/* Projects */}
+                        <div>
+                            <label className="block text-sm font-medium mb-2">Projects</label>
+                            {formData.projects.map((project, index) => (
+                                <div key={index} className="mb-4 p-4 border rounded-lg bg-gray-50">
+                                    <input
+                                        type="text"
+                                        placeholder="Project Name"
+                                        value={project.name}
+                                        onChange={(e) => {
+                                            const newProjects = [...formData.projects];
+                                            newProjects[index].name = e.target.value;
+                                            setFormData({ ...formData, projects: newProjects });
+                                        }}
+                                        className="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-primary outline-none mb-3"
+                                    />
+                                    <textarea
+                                        placeholder="Project Description"
+                                        rows={2}
+                                        value={project.description}
+                                        onChange={(e) => {
+                                            const newProjects = [...formData.projects];
+                                            newProjects[index].description = e.target.value;
+                                            setFormData({ ...formData, projects: newProjects });
+                                        }}
+                                        className="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-primary outline-none resize-none"
+                                    />
+                                    {formData.projects.length > 1 && (
+                                        <button
+                                            type="button"
+                                            onClick={() => {
+                                                const newProjects = formData.projects.filter((_, i) => i !== index);
+                                                setFormData({ ...formData, projects: newProjects });
+                                            }}
+                                            className="mt-2 text-red-600 text-sm hover:text-red-700"
+                                        >
+                                            Remove
+                                        </button>
+                                    )}
+                                </div>
+                            ))}
+                            <button
+                                type="button"
+                                onClick={() => {
+                                    setFormData({
+                                        ...formData,
+                                        projects: [...formData.projects, { name: '', description: '' }]
+                                    });
+                                }}
+                                className="text-blue-600 text-sm hover:text-blue-700"
+                            >
+                                + Add Project
+                            </button>
+                        </div>
+
+                        {/* Certifications */}
+                        <div>
+                            <label className="block text-sm font-medium mb-1">Certifications (comma separated)</label>
+                            <input
+                                type="text"
+                                name="certifications"
+                                value={formData.certifications}
+                                onChange={handleChange}
+                                placeholder="AWS Certified, Google Cloud Professional"
+                                className="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-primary outline-none"
+                            />
+                        </div>
+
                         {/* Social Links */}
                         {(template === 'Professional' || template === 'CV') && (
                             <div>
@@ -279,16 +494,18 @@ const ResumeBuilder = () => {
                                         })}
                                         className="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-primary outline-none"
                                     />
-                                    <input
-                                        type="url"
-                                        placeholder="Telegram"
-                                        value={formData.socialLinks.telegram}
-                                        onChange={(e) => setFormData({
-                                            ...formData,
-                                            socialLinks: { ...formData.socialLinks, telegram: e.target.value }
-                                        })}
-                                        className="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-primary outline-none"
-                                    />
+                                    {template === 'CV' && (
+                                        <input
+                                            type="url"
+                                            placeholder="Telegram"
+                                            value={formData.socialLinks.telegram}
+                                            onChange={(e) => setFormData({
+                                                ...formData,
+                                                socialLinks: { ...formData.socialLinks, telegram: e.target.value }
+                                            })}
+                                            className="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-primary outline-none"
+                                        />
+                                    )}
                                     <input
                                         type="url"
                                         placeholder="Portfolio URL"

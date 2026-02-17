@@ -82,7 +82,7 @@ const ProfessionalTemplate = ({ data }) => {
                 </div>
 
                 {/* Social Links */}
-                {(data.socialLinks.github || data.socialLinks.linkedin) && (
+                {(data.socialLinks.github || data.socialLinks.linkedin || data.socialLinks.portfolio) && (
                     <div className="mb-6">
                         <h2 className="text-2xl font-bold mb-3" style={{ color: themeColor }}>Connect</h2>
                         <div className="space-y-1 text-sm">
@@ -91,9 +91,6 @@ const ProfessionalTemplate = ({ data }) => {
                             )}
                             {data.socialLinks.linkedin && (
                                 <div>LinkedIn: <a href={data.socialLinks.linkedin} className="text-blue-600">{data.socialLinks.linkedin}</a></div>
-                            )}
-                            {data.socialLinks.telegram && (
-                                <div>Telegram: {data.socialLinks.telegram}</div>
                             )}
                             {data.socialLinks.portfolio && (
                                 <div>Portfolio: <a href={data.socialLinks.portfolio} className="text-blue-600">{data.socialLinks.portfolio}</a></div>
